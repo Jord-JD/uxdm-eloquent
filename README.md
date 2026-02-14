@@ -1,7 +1,7 @@
 # 🔀 UXDM Eloquent
 
-[![Build Status](https://travis-ci.com/DivineOmega/uxdm-eloquent.svg?branch=master)](https://travis-ci.com/DivineOmega/uxdm-eloquent)
-[![Coverage Status](https://coveralls.io/repos/github/DivineOmega/uxdm-eloquent/badge.svg?branch=master)](https://coveralls.io/github/DivineOmega/uxdm-eloquent?branch=master)
+[![Build Status](https://travis-ci.com/Jord-JD/uxdm-eloquent.svg?branch=master)](https://travis-ci.com/Jord-JD/uxdm-eloquent)
+[![Coverage Status](https://coveralls.io/repos/github/Jord-JD/uxdm-eloquent/badge.svg?branch=master)](https://coveralls.io/github/Jord-JD/uxdm-eloquent?branch=master)
 
 The UXDM Eloquent package provides a UXDM source and destination for the
 Eloquent ORM, commonly used in Laravel projects.
@@ -12,7 +12,7 @@ To install the UXDM Eloquent package, just run the following composer
 command.
 
 ```bash
-composer require divineomega/uxdm-eloquent
+composer require jord-jd/uxdm-eloquent
 ```
 
 ## UXDM Eloquent Source
