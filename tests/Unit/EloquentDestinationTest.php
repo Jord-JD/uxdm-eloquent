@@ -1,11 +1,11 @@
 <?php
 
-namespace DivineOmega\uxdm\Objects\Tests;
+namespace JordJD\uxdm\Objects\Tests;
 
-use DivineOmega\uxdm\Objects\DataItem;
-use DivineOmega\uxdm\Objects\DataRow;
-use DivineOmega\uxdm\Objects\Destinations\EloquentDestination;
-use DivineOmega\uxdm\TestClasses\Eloquent\User;
+use JordJD\uxdm\Objects\DataItem;
+use JordJD\uxdm\Objects\DataRow;
+use JordJD\uxdm\Objects\Destinations\EloquentDestination;
+use JordJD\uxdm\TestClasses\Eloquent\User;
 use PHPUnit\Framework\TestCase;
 
 final class EloquentDestinationTest extends TestCase

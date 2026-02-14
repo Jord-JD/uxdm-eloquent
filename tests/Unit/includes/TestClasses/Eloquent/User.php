@@ -1,6 +1,6 @@
 <?php
 
-namespace DivineOmega\uxdm\TestClasses\Eloquent;
+namespace JordJD\uxdm\TestClasses\Eloquent;
 
 use Illuminate\Database\Eloquent\Model;
 

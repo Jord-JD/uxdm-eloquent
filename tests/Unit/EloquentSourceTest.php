@@ -1,9 +1,9 @@
 <?php
 
-namespace DivineOmega\uxdm\Objects\Tests;
+namespace JordJD\uxdm\Objects\Tests;
 
-use DivineOmega\uxdm\Objects\Sources\EloquentSource;
-use DivineOmega\uxdm\TestClasses\Eloquent\User;
+use JordJD\uxdm\Objects\Sources\EloquentSource;
+use JordJD\uxdm\TestClasses\Eloquent\User;
 use PHPUnit\Framework\TestCase;
 
 final class EloquentSourceTest extends TestCase
