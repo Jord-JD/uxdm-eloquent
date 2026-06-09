@@ -36,13 +36,13 @@ final class EloquentDestinationTest extends TestCase
         $dataRows = [];
 
         $dataRow = new DataRow();
-        $dataRow->addDataItem(new DataItem('name', $faker->word, true));
-        $dataRow->addDataItem(new DataItem('value', $faker->randomNumber));
+        $dataRow->addDataItem(new DataItem('name', $faker->word(), true));
+        $dataRow->addDataItem(new DataItem('value', $faker->randomNumber()));
         $dataRows[] = $dataRow;
 
         $dataRow = new DataRow();
-        $dataRow->addDataItem(new DataItem('name', $faker->word, true));
-        $dataRow->addDataItem(new DataItem('value', $faker->randomNumber));
+        $dataRow->addDataItem(new DataItem('name', $faker->word(), true));
+        $dataRow->addDataItem(new DataItem('value', $faker->randomNumber()));
         $dataRows[] = $dataRow;
 
         return $dataRows;
@@ -66,7 +66,7 @@ final class EloquentDestinationTest extends TestCase
 
         foreach ($dataRows as $dataRow) {
             $dataItem = $dataRow->getDataItemByFieldName('value');
-            $dataItem->value = $faker->randomNumber;
+            $dataItem->value = $faker->randomNumber();
         }
 
         return $dataRows;
