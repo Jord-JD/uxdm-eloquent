@@ -1,0 +1,30 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - php: '7.4'
+            illuminate: '^8.0'
+            composer_options: '--no-blocking'
+          - php: '8.5'
+            illuminate: '^13.0'
+            composer_options: ''
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: sqlite3, pdo_sqlite
+          coverage: none
+      - run: composer require --no-update "illuminate/support:${{ matrix.illuminate }}" "illuminate/database:${{ matrix.illuminate }}"
+      - run: composer update --prefer-dist --no-interaction ${{ matrix.composer_options }}
+      - run: vendor/bin/phpunit

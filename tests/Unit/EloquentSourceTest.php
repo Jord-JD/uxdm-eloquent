@@ -24,6 +24,15 @@ final class EloquentSourceTest extends TestCase
         });
     }
 
+    private function createSourceWithEmptyCallback()
+    {
+        require_once 'includes/BootSourceEloquentDatabase.php';
+
+        return new EloquentSource(User::class, function ($query) {
+            $query->where('name', 'Does not exist');
+        });
+    }
+
     public function testGetFields()
     {
         $source = $this->createSource();
@@ -112,6 +121,16 @@ final class EloquentSourceTest extends TestCase
         $dataRows = $source->getDataRows(2, ['name', 'email']);
 
         $this->assertCount(0, $dataRows);
+    }
+
+    public function testEmptyQueryUsesSchemaFieldsWithoutCrashing()
+    {
+        $source = $this->createSourceWithEmptyCallback();
+
+        $this->assertEquals(['id', 'name', 'email'], $source->getFields());
+        $this->assertCount(0, $source->getDataRows(1, ['name', 'email']));
+        $this->assertSame(0, $source->countDataRows());
+        $this->assertSame(0, $source->countPages());
     }
 
     public function testCountDataRows()
